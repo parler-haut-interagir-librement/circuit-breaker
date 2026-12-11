@@ -1,12 +1,30 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `phil/circuit-breaker` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.0-alpha - 2026-12-11
+
+### Added
+
+- The events `CircuitOpened`, `CircuitHalfOpened` and `CircuitClosed`, each a `CircuitTransition` with the circuit's
+  key, its new and previous states and the instant: `CircuitBreaker` dispatches them, once the new state is stored,
+  through the PSR-14 dispatcher it is given as its last argument. A change that only time causes, an open circuit
+  turning half-open, is dispatched by the call that stores it; an override dispatches nothing.
+
+### Changed
+
+- `phil/circuit-breaker` requires `psr/event-dispatcher`.
+- `CircuitBreaker::record()` reads the clock once and stores once, where it read the clock twice.
+- The alias of the `main` branch is `0.2.x-dev`, the minor version these changes open, so that the packages that
+  require 0.2 install beside the main branch.
+
 ## 0.1.1-alpha - 2026-11-17
 
-The next version is 0.1.1-alpha: documentation only.
+Documentation only.
 
 ### Changed
 
